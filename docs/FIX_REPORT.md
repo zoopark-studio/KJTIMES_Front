@@ -1,7 +1,7 @@
 # KJTIMES Front — Fix Report
 
-**Date:** 2026-02-11  
-**Developer:** Senior Full-Stack Developer  
+**Date:** 2026-02-11
+**Developer:** Senior Full-Stack Developer
 **Based on:** REVIEW_REPORT.md (2026-02-11)
 
 ---

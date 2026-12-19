@@ -1,8 +1,8 @@
 # CMS V2 Design Specification — 광전타임즈 편집국
 
-> **Version**: 2.0.0  
-> **Date**: 2026-02-11  
-> **Author**: PM Agent (CMS Redesign)  
+> **Version**: 2.0.0
+> **Date**: 2026-02-11
+> **Author**: PM Agent (CMS Redesign)
 > **Tech Stack**: Next.js 16 (App Router), React 19, TypeScript, Mantine 8.3, TipTap 3.19, Supabase, Tailwind CSS 4, @tabler/icons-react
 
 ---
@@ -65,7 +65,7 @@ All colors are defined via Mantine theme in `app/admin/theme.ts`. **No raw hex v
 #### UI Font Stack
 
 ```
-"Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, 
+"Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
 "Apple SD Gothic Neo", "Noto Sans KR", sans-serif
 ```
 
@@ -320,8 +320,8 @@ File: components/admin/layout/AdminHeader.tsx
 CSS: AdminHeader.module.css
 ```
 
-**Height**: `56px`  
-**Position**: `sticky; top: 0; z-index: 10`  
+**Height**: `56px`
+**Position**: `sticky; top: 0; z-index: 10`
 **Background**: `white` with `border-bottom: 1px solid content.border`
 
 **Structure (left to right)**:
@@ -450,7 +450,7 @@ interface AdminHeaderProps {
 
 ### 3.3 Articles Desk Page (`/admin/articles`)
 
-**Header**: title = "기사 데스크", breadcrumbs = `[{ label: "홈", href: "/admin" }, { label: "기사 데스크" }]`  
+**Header**: title = "기사 데스크", breadcrumbs = `[{ label: "홈", href: "/admin" }, { label: "기사 데스크" }]`
 **Header actions slot**: `<Button>새 기사 작성</Button>` (links to `/admin/write`)
 
 This is the most complex page. It has two view modes.
@@ -605,8 +605,8 @@ Replaces current floating toolbar.
 File: (embedded in write/page.tsx or extracted as EditorActionBar)
 ```
 
-**Position**: `position: sticky; top: 0; z-index: 10`  
-**Background**: White with border-bottom  
+**Position**: `position: sticky; top: 0; z-index: 10`
+**Background**: White with border-bottom
 **Height**: `56px`
 
 **Left side**:
@@ -687,7 +687,7 @@ Mantine `Modal` showing a grid of images extracted from article content.
 
 ### 3.5 Media Library Page (`/admin/media`)
 
-**Header**: title = "미디어 라이브러리", breadcrumbs = `[{ label: "홈", href: "/admin" }, { label: "미디어" }]`  
+**Header**: title = "미디어 라이브러리", breadcrumbs = `[{ label: "홈", href: "/admin" }, { label: "미디어" }]`
 **Header actions**: View toggle (Grid/List) + Upload button
 
 #### 3.5.1 Top Section
@@ -1045,18 +1045,18 @@ interface PublishSidebarProps {
   tags: string[];
   onTagsChange: (values: string[]) => void;
   tagOptions: string[];
-  
+
   // Special issue
   isSpecialIssue: boolean;
   canCopyLink: boolean;
   onCopyLink: () => void;
-  
+
   // Thumbnail
   thumbnailUrl: string | null;
   onThumbnailChange: (url: string | null) => void;
   contentImageUrls: string[];
   onImageUpload: (file: File) => Promise<string>;
-  
+
   // SEO
   seoTitle: string;
   onSeoTitleChange: (value: string) => void;
@@ -1065,7 +1065,7 @@ interface PublishSidebarProps {
   keywords: string;
   onKeywordsChange: (value: string) => void;
   onAutoFillSeo: () => void;
-  
+
   // State
   loading: boolean;
 }
@@ -1307,13 +1307,13 @@ The following logic MUST be preserved exactly as-is during migration:
 Extract and consolidate types currently duplicated across pages:
 
 ```typescript
-export type ArticleStatus = 
-  | 'published' 
-  | 'shared' 
-  | 'pending_review' 
-  | 'draft' 
-  | 'scheduled' 
-  | 'rejected' 
+export type ArticleStatus =
+  | 'published'
+  | 'shared'
+  | 'pending_review'
+  | 'draft'
+  | 'scheduled'
+  | 'rejected'
   | 'archived';
 
 export interface ArticleRow {
@@ -1424,7 +1424,7 @@ import classes from './AdminSidebar.module.css';
 ```
 app/admin/
 ├── layout.tsx              — (rewritten) Uses AdminShell
-├── page.tsx                — (rewritten) Dashboard  
+├── page.tsx                — (rewritten) Dashboard
 ├── theme.ts                — (NEW) Mantine theme
 ├── articles/
 │   └── page.tsx            — (rewritten) Articles desk
